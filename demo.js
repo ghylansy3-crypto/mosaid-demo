@@ -2,6 +2,18 @@
 // browser, with demo catalogs. No WhatsApp account, no server, no Meta.
 import { createCatalog } from './src/reply/catalog.js';
 import { decide } from './src/reply/engine.js';
+import { CATALOGS } from './catalogs.js';
+
+// Pick the demo catalog from the URL: ?catalog=<name> (or ?shop=<name>).
+const ALIASES = {
+  caftan: 'caftans', caftans: 'caftans', kids: 'kids',
+  parfum: 'parfums', parfums: 'parfums', perfume: 'parfums',
+  montre: 'montres', montres: 'montres', watch: 'montres',
+};
+const params = new URLSearchParams(window.location.search);
+const requested = (params.get('catalog') || params.get('shop') || '').trim().toLowerCase();
+const initialKey = ALIASES[requested] || (requested && CATALOGS[requested] ? requested : 'caftans');
+const locked = Boolean(requested);
 
 const BUSINESSES = {
   caftans: {
@@ -132,9 +144,23 @@ function ask(text) {
   }, delay);
 }
 
+function chipsFor(key) {
+  if (BUSINESSES[key] && BUSINESSES[key].chips) return BUSINESSES[key].chips;
+  const data = CATALOGS[key] || {};
+  const products = data.products || [];
+  const first = products[0] ? products[0].name : 'المنتوج';
+  const second = products[1] ? products[1].name : first;
+  return [
+    `بشحال ${first}؟`,
+    `واش كاين ${second}؟`,
+    `بغيت نطلب ${first}`,
+    'شحال التوصيل؟',
+  ];
+}
+
 function renderChips() {
   chips.innerHTML = '';
-  for (const text of BUSINESSES[state.key].chips) {
+  for (const text of chipsFor(state.key)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = text;
@@ -149,14 +175,26 @@ async function loadBusiness(key) {
   chat.innerHTML = '';
   chips.innerHTML = '';
 
-  const response = await fetch(BUSINESSES[key].file);
-  const data = await response.json();
+  let data;
+  if (CATALOGS[key]) {
+    data = CATALOGS[key];
+  } else {
+    const response = await fetch(BUSINESSES[key].file);
+    data = await response.json();
+  }
   state.business = data.business || {};
   state.catalog = createCatalog(data.products || []);
   state.conversation = {};
 
   nameEl.textContent = state.business.brand || 'المتجر';
   avatarEl.textContent = (state.business.brand || 'م').trim().charAt(0);
+
+  const switcher = document.querySelector('.switcher');
+  if (switcher) switcher.style.display = locked ? 'none' : '';
+  const note = document.querySelector('.note');
+  if (note && locked) {
+    note.textContent = 'ديمو تجريبي · كاتالوغ نموذجي · الأثمنة والألوان تجريبية';
+  }
 
   for (const button of document.querySelectorAll('.switcher button')) {
     button.classList.toggle('on', button.dataset.biz === key);
@@ -196,7 +234,7 @@ input.addEventListener('keydown', (event) => {
   }
 });
 
-loadBusiness('caftans').catch((error) => {
+loadBusiness(initialKey).catch((error) => {
   chat.innerHTML = '';
   bubble(`ما قدرناش نحمّلو الكاتالوغ: ${error.message}`, 'assistant');
 });
