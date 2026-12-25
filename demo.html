@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ديمو — مساعد واتساب</title>
+<meta name="description" content="ديمو: مساعد واتساب كيجاوب الزبناء من الكاتالوغ ديال المتجر بالدارجة المغربية">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: #e9edef; color: #111b21;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+    display: flex; justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 430px; height: 100dvh; display: flex; flex-direction: column; padding: 8px 0 0; }
+  .switcher { display: flex; gap: 6px; padding: 0 12px 8px; }
+  .switcher button {
+    flex: 1; padding: 8px 10px; border-radius: 999px; border: 1px solid #c8d1d6; background: #fff;
+    color: #3b4a54; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .switcher button.on { background: #008069; border-color: #008069; color: #fff; }
+  .phone {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; background: #efeae2;
+    border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  header { background: #008069; color: #fff; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: #d1f4cc; color: #00695c;
+    display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none;
+  }
+  .who { display: flex; flex-direction: column; line-height: 1.25; flex: 1; min-width: 0; }
+  .who strong { font-size: 15px; font-weight: 600; }
+  .who span { font-size: 12px; opacity: .85; }
+  .badge { font-size: 11px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 2px 8px; opacity: .9; }
+  main { flex: 1; overflow-y: auto; padding: 14px 10px 6px; display: flex; flex-direction: column; gap: 6px; }
+  .bubble {
+    max-width: 82%; padding: 7px 10px 6px; border-radius: 9px; font-size: 14.5px; line-height: 1.45;
+    white-space: pre-wrap; word-wrap: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.08); position: relative;
+  }
+  .assistant { background: #fff; align-self: flex-end; border-top-left-radius: 2px; }
+  .customer { background: #d9fdd3; align-self: flex-start; border-top-right-radius: 2px; }
+  .meta { font-size: 11px; color: #667781; text-align: left; margin-top: 3px; }
+  .tag { display: inline-block; font-size: 11px; color: #7a4d00; background: #fdf0d5; border-radius: 6px; padding: 2px 6px; margin-top: 5px; }
+  .typing { background: #fff; align-self: flex-end; border-radius: 9px; padding: 10px 12px; display: flex; gap: 4px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9aa6ad; animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; }
+  .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px; background: #efeae2; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button {
+    flex: none; border: 1px solid #cfe0dc; background: #fff; color: #00695c; border-radius: 999px;
+    padding: 7px 11px; font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  footer { display: flex; gap: 8px; padding: 8px 10px 12px; background: #efeae2; }
+  #text {
+    flex: 1; border: 0; border-radius: 22px; padding: 11px 14px; font: inherit; font-size: 14.5px;
+    background: #fff; outline: none; box-shadow: 0 1px 1px rgba(0,0,0,.06);
+  }
+  #send {
+    width: 44px; height: 44px; border: 0; border-radius: 50%; background: #008069; color: #fff;
+    font-size: 18px; cursor: pointer; flex: none;
+  }
+  #send:disabled { opacity: .5; }
+  .note { margin: 8px 12px 10px; font-size: 11.5px; line-height: 1.6; color: #54656f; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="switcher">
+    <button data-biz="caftans" class="on">قفاطن</button>
+    <button data-biz="kids">ملابس أطفال</button>
+  </div>
+  <div class="phone">
+    <header>
+      <div class="avatar" id="biz-avatar">ق</div>
+      <div class="who">
+        <strong id="biz-name">دار القفطان</strong>
+        <span>متصل الآن · ديمو</span>
+      </div>
+      <div class="badge">تجريبي</div>
+    </header>
+    <main id="chat"></main>
+    <div class="chips" id="chips"></div>
+    <footer>
+      <input id="text" placeholder="كتب رسالة..." autocomplete="off" enterkeyhint="send">
+      <button id="send" aria-label="صيفط">➤</button>
+    </footer>
+  </div>
+  <p class="note">
+    هاد المساعد كيجاوب من الكاتالوغ ديال المتجر فقط: الثمن، المقاسات، الألوان، التوصيل.
+    ما كيخترعش أثمنة، وملي ما يتأكدش كيسول ولا كيحوّل للمالك.
+  </p>
+</div>
+<script type="module">
+// Demo chat: runs the real reply engine (same files as mosaid-whatsapp) in the
+// browser, with demo catalogs. No WhatsApp account, no server, no Meta.
+import { createCatalog } from './src/reply/catalog.js';
+import { decide } from './src/reply/engine.js';
+const CATALOGS = {
+ "parfums": {
+  "business": {
+   "brand": "دار العطور",
+   "ownerLabel": "المالك",
+   "hours": "من 9:00 حتى 21:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 500 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "musk-tahara",
+    "name": "عطر مسك الطهارة",
+    "aliases": [
+     "مسك الطهارة",
+     "المسك",
+     "مسك"
+    ],
+    "tags": [
+     "مسك",
+     "عطر"
+    ],
+    "price": 180,
+    "currency": "MAD",
+    "colors": [
+     "أبيض"
+    ],
+    "sizes": [
+     "50 مل",
+     "100 مل"
+    ],
+    "note": "ثبات 8 ساعات، بلا كحول قوي",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "oud-royal",
+    "name": "عطر عود ملكي",
+    "aliases": [
+     "عود ملكي",
+     "العود",
+     "عود"
+    ],
+    "tags": [
+     "عود",
+     "عطر"
+    ],
+    "price": 320,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي"
+    ],
+    "sizes": [
+     "30 مل",
+     "50 مل"
+    ],
+    "note": "عود كمبودي، ثبات يوم كامل",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "ward-femme",
+    "name": "عطر نسائي ورد",
+    "aliases": [
+     "ورد",
+     "عطر الورد",
+     "عطر نسائي"
+    ],
+    "tags": [
+     "ورد",
+     "نسائي"
+    ],
+    "price": 250,
+    "currency": "MAD",
+    "colors": [
+     "وردي"
+    ],
+    "sizes": [
+     "50 مل",
+     "100 مل"
+    ],
+    "note": "ورد طايفي، خفيف للنهار",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "coffret-3",
+    "name": "مجموعة 3 عطور صغيرة",
+    "aliases": [
+     "مجموعة العطور",
+     "الكوفري",
+     "3 عطور"
+    ],
+    "tags": [
+     "مجموعة",
+     "هدية"
+    ],
+    "price": 199,
+    "currency": "MAD",
+    "colors": [
+     "متعدد"
+    ],
+    "sizes": [
+     "3 × 15 مل"
+    ],
+    "note": "مناسبة للهدية",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "ambre-homme",
+    "name": "عطر رجالي عنبر",
+    "aliases": [
+     "عنبر",
+     "عطر رجالي"
+    ],
+    "tags": [
+     "عنبر",
+     "رجالي"
+    ],
+    "price": 220,
+    "currency": "MAD",
+    "colors": [
+     "أسود"
+    ],
+    "sizes": [
+     "50 مل",
+     "100 مل"
+    ],
+    "note": "عنبر وخشب الصندل",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "montres": {
+  "business": {
+   "brand": "دار الساعات",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:30",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 600 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "classic-leather",
+    "name": "ساعة رجالية كلاسيك جلد",
+    "aliases": [
+     "ساعة كلاسيك",
+     "الكلاسيك",
+     "ساعة جلد"
+    ],
+    "tags": [
+     "ساعة",
+     "رجالي",
+     "كلاسيك"
+    ],
+    "price": 350,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "بني"
+    ],
+    "sizes": [
+     "40 مم",
+     "42 مم"
+    ],
+    "note": "سوار جلد طبيعي، حركة كوارتز",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "femme-gold",
+    "name": "ساعة نسائية ستانلس ذهبية",
+    "aliases": [
+     "ساعة نسائية",
+     "الستانلس",
+     "ساعة ذهبية"
+    ],
+    "tags": [
+     "ساعة",
+     "نسائي"
+    ],
+    "price": 390,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "فضي"
+    ],
+    "sizes": [
+     "34 مم"
+    ],
+    "note": "ستانلس ستيل، مقاومة للماء خفيف",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "sport-water",
+    "name": "ساعة رياضية مقاومة للماء",
+    "aliases": [
+     "ساعة رياضية",
+     "الرياضية",
+     "مقاومة للماء"
+    ],
+    "tags": [
+     "ساعة",
+     "رياضة"
+    ],
+    "price": 450,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "أزرق"
+    ],
+    "sizes": [
+     "44 مم"
+    ],
+    "note": "5 ATM، كرونوغراف",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "smart-watch",
+    "name": "ساعة ذكية",
+    "aliases": [
+     "الساعة الذكية",
+     "سمارت واتش",
+     "ساعة ذكية"
+    ],
+    "tags": [
+     "ساعة",
+     "ذكية"
+    ],
+    "price": 550,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "أبيض"
+    ],
+    "sizes": [
+     "45 مم"
+    ],
+    "note": "إشعارات، قياس النبض، بطارية 5 أيام",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "set-bracelet",
+    "name": "طقم ساعة مع سوار",
+    "aliases": [
+     "الطقم",
+     "طقم ساعة"
+    ],
+    "tags": [
+     "طقم",
+     "هدية"
+    ],
+    "price": 420,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "أسود"
+    ],
+    "sizes": [
+     "38 مم"
+    ],
+    "note": "ساعة + سوار مطابق، مناسب للهدية",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "bijoux": {
+  "business": {
+   "brand": "دار البيجو",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 400 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "set-collier",
+    "name": "طقم قلادة وأقراط فضة",
+    "aliases": [
+     "الطقم",
+     "طقم فضة",
+     "قلادة وأقراط"
+    ],
+    "tags": [
+     "طقم",
+     "فضة"
+    ],
+    "price": 290,
+    "currency": "MAD",
+    "colors": [
+     "فضي",
+     "ذهبي"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "فضة 925 مطلية، مع علبة هدية",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "bracelet-dore",
+    "name": "سوار ذهبي مطلي",
+    "aliases": [
+     "السوار",
+     "سوار ذهبي",
+     "براسلي"
+    ],
+    "tags": [
+     "سوار",
+     "ذهبي"
+    ],
+    "price": 150,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "فضي"
+    ],
+    "sizes": [
+     "17 سم",
+     "19 سم"
+    ],
+    "note": "مطلي بالذهب 18 قيراط",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "boucles-perles",
+    "name": "أقراط باللؤلؤ",
+    "aliases": [
+     "الأقراط",
+     "أقراط لؤلؤ",
+     "بوكل دوبي"
+    ],
+    "tags": [
+     "أقراط",
+     "لؤلؤ"
+    ],
+    "price": 120,
+    "currency": "MAD",
+    "colors": [
+     "أبيض",
+     "كريمي"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "لؤلؤ طبيعي مزروع",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "bague-argent",
+    "name": "خاتم فضة بالحجر",
+    "aliases": [
+     "الخاتم",
+     "خاتم فضة",
+     "باغ"
+    ],
+    "tags": [
+     "خاتم",
+     "فضة"
+    ],
+    "price": 180,
+    "currency": "MAD",
+    "colors": [
+     "فضي"
+    ],
+    "sizes": [
+     "54",
+     "56",
+     "58",
+     "60"
+    ],
+    "note": "حجر طبيعي، فضة 925",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "parure-mariee",
+    "name": "طقم العروسة كامل",
+    "aliases": [
+     "طقم العروسة",
+     "طقم العرس",
+     "البارور"
+    ],
+    "tags": [
+     "عرس",
+     "طقم"
+    ],
+    "price": 690,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "فضي"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "قلادة + أقراط + سوار + خاتم فحالة واحدة",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "chaussures": {
+  "business": {
+   "brand": "دار الأحذية",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:30",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 500 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "sneaker-h",
+    "name": "سنيكرز رجالي",
+    "aliases": [
+     "سنيكرز"
+    ],
+    "tags": [],
+    "price": 320,
+    "currency": "MAD",
+    "colors": [
+     "أبيض",
+     "أسود"
+    ],
+    "sizes": [
+     "40",
+     "41",
+     "42",
+     "43",
+     "44"
+    ],
+    "note": "نعل مريح، صيف وشتا",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "sandale-f",
+    "name": "صندل نسائي",
+    "aliases": [
+     "صندل"
+    ],
+    "tags": [],
+    "price": 190,
+    "currency": "MAD",
+    "colors": [
+     "بيج",
+     "أسود"
+    ],
+    "sizes": [
+     "37",
+     "38",
+     "39",
+     "40"
+    ],
+    "note": "كعب صغير، مناسب للصيف",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "cuir-h",
+    "name": "صباط جلد رجالي",
+    "aliases": [
+     "صباط جلد"
+    ],
+    "tags": [],
+    "price": 390,
+    "currency": "MAD",
+    "colors": [
+     "بني",
+     "أسود"
+    ],
+    "sizes": [
+     "40",
+     "41",
+     "42",
+     "43"
+    ],
+    "note": "جلد طبيعي، خياطة يد",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "botte-f",
+    "name": "بوط نسائي",
+    "aliases": [
+     "بوط"
+    ],
+    "tags": [],
+    "price": 350,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "بني"
+    ],
+    "sizes": [
+     "37",
+     "38",
+     "39"
+    ],
+    "note": "بوط قصير بلا كعب",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "femmes": {
+  "business": {
+   "brand": "دار الملابس النسائية",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 500 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "robe-ete",
+    "name": "فستان صيفي",
+    "aliases": [
+     "الفستان"
+    ],
+    "tags": [],
+    "price": 250,
+    "currency": "MAD",
+    "colors": [
+     "أزرق",
+     "وردي",
+     "أبيض"
+    ],
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "note": "قماش خفيف، مناسب للصيف",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "ensemble",
+    "name": "طقم قميص وبنطلون",
+    "aliases": [
+     "الطقم"
+    ],
+    "tags": [],
+    "price": 290,
+    "currency": "MAD",
+    "colors": [
+     "بيج",
+     "أسود"
+    ],
+    "sizes": [
+     "S",
+     "M",
+     "L"
+    ],
+    "note": "قماش ساتان مريح",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "jupe-blouse",
+    "name": "جيبة مع بلوزة",
+    "aliases": [
+     "الجيبة"
+    ],
+    "tags": [],
+    "price": 240,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "بوردو"
+    ],
+    "sizes": [
+     "S",
+     "M",
+     "L"
+    ],
+    "note": "ستايل يومي",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "abaya",
+    "name": "عباية مطرزة",
+    "aliases": [
+     "العباية"
+    ],
+    "tags": [],
+    "price": 350,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "كحلي"
+    ],
+    "sizes": [
+     "M",
+     "L",
+     "XL"
+    ],
+    "note": "قماش دبي، طرز خفيف",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "sacs": {
+  "business": {
+   "brand": "دار الشنط",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 400 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "sac-main",
+    "name": "شنطة يد جلد",
+    "aliases": [
+     "الشنطة"
+    ],
+    "tags": [],
+    "price": 350,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "بني"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "جلد صناعي عالي الجودة",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "sac-epaule",
+    "name": "شنطة كتف صغيرة",
+    "aliases": [
+     "شنطة كتف"
+    ],
+    "tags": [],
+    "price": 220,
+    "currency": "MAD",
+    "colors": [
+     "بيج",
+     "أسود"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "مناسبة للخروج",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "portefeuille",
+    "name": "محفظة نسائية",
+    "aliases": [
+     "المحفظة"
+    ],
+    "tags": [],
+    "price": 120,
+    "currency": "MAD",
+    "colors": [
+     "وردي",
+     "أسود"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "جيوب للكارطات والنقود",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "sac-voyage",
+    "name": "شنطة سفر",
+    "aliases": [
+     "شنطة سفر"
+    ],
+    "tags": [],
+    "price": 450,
+    "currency": "MAD",
+    "colors": [
+     "أسود",
+     "رمادي"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "قماش مقاوم للماء",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "deco": {
+  "business": {
+   "brand": "دار الديكور",
+   "ownerLabel": "المالك",
+   "hours": "من 9:00 حتى 19:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 50 درهم، ومجاني فوق 800 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "table-chevet",
+    "name": "طاولة سرير خشب",
+    "aliases": [
+     "طاولة سرير"
+    ],
+    "tags": [],
+    "price": 650,
+    "currency": "MAD",
+    "colors": [
+     "خشبي",
+     "أبيض"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "خشب MDF، كتجي مركبة",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "miroir",
+    "name": "مرآة دائرية",
+    "aliases": [
+     "المرآة"
+    ],
+    "tags": [],
+    "price": 320,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "أسود"
+    ],
+    "sizes": [
+     "60 سم",
+     "80 سم"
+    ],
+    "note": "إطار معدني",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "etagere",
+    "name": "رفوف حائط",
+    "aliases": [
+     "الرفوف"
+    ],
+    "tags": [],
+    "price": 250,
+    "currency": "MAD",
+    "colors": [
+     "خشبي",
+     "أبيض"
+    ],
+    "sizes": [
+     "3 رفوف"
+    ],
+    "note": "سهلة التركيب",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "lampe",
+    "name": "مصباح طاولة",
+    "aliases": [
+     "المصباح"
+    ],
+    "tags": [],
+    "price": 180,
+    "currency": "MAD",
+    "colors": [
+     "ذهبي",
+     "أسود"
+    ],
+    "sizes": [
+     "مقاس واحد"
+    ],
+    "note": "إضاءة دافية، LED",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "sweets": {
+  "business": {
+   "brand": "دار الحلويات",
+   "ownerLabel": "المالك",
+   "hours": "من 9:00 حتى 20:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 25 درهم داخل المدينة، والطلب بالكيلو"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "kaab-ghzal",
+    "name": "كعب الغزال باللوز",
+    "aliases": [
+     "كعب الغزال"
+    ],
+    "tags": [],
+    "price": 120,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "كيلو"
+    ],
+    "note": "لوز طبيعي، كيتصاوب نهار الطلب",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "aqda-louz",
+    "name": "عقدة اللوز",
+    "aliases": [
+     "عقدة اللوز"
+    ],
+    "tags": [],
+    "price": 140,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "كيلو"
+    ],
+    "note": "باللوز والسمسم",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "ghriba",
+    "name": "غريبة",
+    "aliases": [
+     "الغريبة"
+    ],
+    "tags": [],
+    "price": 90,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "كيلو"
+    ],
+    "note": "طرية، كتدوز مع أتاي",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "briouat",
+    "name": "بريوات باللوز",
+    "aliases": [
+     "بريوات"
+    ],
+    "tags": [],
+    "price": 130,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "كيلو"
+    ],
+    "note": "بالعسل واللوز",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ },
+ "cosmetics": {
+  "business": {
+   "brand": "دار الكوزمتيك",
+   "ownerLabel": "المالك",
+   "hours": "من 10:00 حتى 20:00",
+   "delivery": {
+    "free": false,
+    "etaDays": "2-4",
+    "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 300 درهم"
+   },
+   "payment": [
+    "الدفع عند الاستلام"
+   ]
+  },
+  "products": [
+   {
+    "id": "creme",
+    "name": "كريم مرطب للوجه",
+    "aliases": [
+     "الكريم"
+    ],
+    "tags": [],
+    "price": 90,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "50 مل"
+    ],
+    "note": "لكل أنواع الجلد",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "serum",
+    "name": "سيروم فيتامين سي",
+    "aliases": [
+     "السيروم"
+    ],
+    "tags": [],
+    "price": 150,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "30 مل"
+    ],
+    "note": "للبقع والإشراق",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "gel",
+    "name": "غسول وجه",
+    "aliases": [
+     "الغسول"
+    ],
+    "tags": [],
+    "price": 70,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "150 مل"
+    ],
+    "note": "بلا صابون قاسح",
+    "description": "",
+    "image": null,
+    "inStock": true
+   },
+   {
+    "id": "argan",
+    "name": "زيت أركان طبيعي",
+    "aliases": [
+     "زيت أركان"
+    ],
+    "tags": [],
+    "price": 80,
+    "currency": "MAD",
+    "colors": [
+     "—"
+    ],
+    "sizes": [
+     "100 مل"
+    ],
+    "note": "معصور على البارد",
+    "description": "",
+    "image": null,
+    "inStock": true
+   }
+  ]
+ }
+};
+
+// Pick the demo catalog from the URL: ?catalog=<name> (or ?shop=<name>).
+const ALIASES = {
+  caftan: 'caftans', caftans: 'caftans', kids: 'kids',
+  parfum: 'parfums', parfums: 'parfums', perfume: 'parfums',
+  montre: 'montres', montres: 'montres', watch: 'montres',
+};
+const params = new URLSearchParams(window.location.search);
+const requested = (params.get('catalog') || params.get('shop') || '').trim().toLowerCase();
+const initialKey = ALIASES[requested] || (requested && CATALOGS[requested] ? requested : 'caftans');
+const locked = Boolean(requested);
+
+const BUSINESSES = {
+  caftans: {
+    file: 'data/caftans.json',
+    chips: [
+      'بشحال قفطان المخمل؟',
+      'واش كاين بالأخضر؟',
+      'بشحال قفطان قصير؟',
+      'بغيت نطلب واحد قفطان المخمل',
+      'شحال التوصيل؟',
+    ],
+  },
+  kids: {
+    file: 'data/kids.json',
+    chips: [
+      'شنو عندكم؟',
+      'بشحال طقم صيفي؟',
+      'واش كاين 4 سنين فطقم صيفي؟',
+      'بغيت نطلب جوج فستان',
+      'عندي مشكل فالطلبية',
+    ],
+  },
+};
+
+const ESCALATION_LABEL = {
+  order: '✅ تسجّل الطلب — المالك غادي يأكدو',
+  complaint: '↗ تحويل للمالك',
+  human_request: '↗ تحويل للمالك',
+  low_confidence: '↗ تحويل للمالك',
+  price_missing: '↗ سؤال للمالك على الثمن',
+  stock_unknown: '↗ سؤال للمالك على المخزون',
+  delivery_unknown: '↗ سؤال للمالك على التوصيل',
+  media: '↗ تحويل للمالك',
+  order_unclear: '↗ تحويل للمالك',
+  hours_unknown: '↗ تحويل للمالك',
+  catalog_empty: '↗ تحويل للمالك',
+};
+
+const chat = document.getElementById('chat');
+const chips = document.getElementById('chips');
+const input = document.getElementById('text');
+const sendButton = document.getElementById('send');
+const nameEl = document.getElementById('biz-name');
+const avatarEl = document.getElementById('biz-avatar');
+
+const state = {
+  key: 'caftans',
+  catalog: null,
+  business: {},
+  conversation: {},
+  busy: false,
+};
+
+function now() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function scrollDown() {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function bubble(text, side, tag) {
+  const el = document.createElement('div');
+  el.className = `bubble ${side}`;
+  el.textContent = text;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = side === 'customer' ? `${now()} ✓✓` : now();
+  el.appendChild(meta);
+  if (tag) {
+    const badge = document.createElement('div');
+    badge.className = 'tag';
+    badge.textContent = tag;
+    el.appendChild(badge);
+  }
+  chat.appendChild(el);
+  scrollDown();
+  return el;
+}
+
+function showTyping() {
+  const el = document.createElement('div');
+  el.className = 'typing';
+  el.id = 'typing';
+  el.innerHTML = '<i></i><i></i><i></i>';
+  chat.appendChild(el);
+  scrollDown();
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+function ask(text) {
+  if (state.busy || !state.catalog) return;
+  const question = String(text || '').trim();
+  if (!question) return;
+
+  state.busy = true;
+  sendButton.disabled = true;
+  bubble(question, 'customer');
+
+  const decision = decide({
+    text: question,
+    type: 'text',
+    conversation: state.conversation,
+    catalog: state.catalog,
+    business: state.business,
+  });
+
+  state.conversation = {
+    ...state.conversation,
+    fallback_streak: decision.fallbackStreak,
+    last_intent: decision.intent,
+  };
+
+  showTyping();
+  const delay = 550 + Math.min(question.length * 18, 700);
+  window.setTimeout(() => {
+    hideTyping();
+    const tag = decision.escalate ? ESCALATION_LABEL[decision.escalate.reason] || '↗ تحويل للمالك' : null;
+    bubble(decision.reply ? decision.reply.body : '…', 'assistant', tag);
+    state.busy = false;
+    sendButton.disabled = false;
+    input.focus();
+  }, delay);
+}
+
+function chipsFor(key) {
+  if (BUSINESSES[key] && BUSINESSES[key].chips) return BUSINESSES[key].chips;
+  const data = CATALOGS[key] || {};
+  const products = data.products || [];
+  const first = products[0] ? products[0].name : 'المنتوج';
+  const second = products[1] ? products[1].name : first;
+  return [
+    `بشحال ${first}؟`,
+    `واش كاين ${second}؟`,
+    `بغيت نطلب ${first}`,
+    'شحال التوصيل؟',
+  ];
+}
+
+function renderChips() {
+  chips.innerHTML = '';
+  for (const text of chipsFor(state.key)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.addEventListener('click', () => ask(text));
+    chips.appendChild(button);
+  }
+}
+
+async function loadBusiness(key) {
+  state.key = key;
+  state.busy = true;
+  chat.innerHTML = '';
+  chips.innerHTML = '';
+
+  let data;
+  if (CATALOGS[key]) {
+    data = CATALOGS[key];
+  } else {
+    const response = await fetch(BUSINESSES[key].file);
+    data = await response.json();
+  }
+  state.business = data.business || {};
+  state.catalog = createCatalog(data.products || []);
+  state.conversation = {};
+
+  nameEl.textContent = state.business.brand || 'المتجر';
+  avatarEl.textContent = (state.business.brand || 'م').trim().charAt(0);
+
+  const switcher = document.querySelector('.switcher');
+  if (switcher) switcher.style.display = locked ? 'none' : '';
+  const note = document.querySelector('.note');
+  if (note && locked) {
+    note.textContent = 'ديمو تجريبي · كاتالوغ نموذجي · الأثمنة والألوان تجريبية';
+  }
+
+  for (const button of document.querySelectorAll('.switcher button')) {
+    button.classList.toggle('on', button.dataset.biz === key);
+  }
+
+  renderChips();
+  state.busy = false;
+
+  // The greeting is produced by the engine itself, not hard-coded here.
+  const greeting = decide({
+    text: 'سلام',
+    type: 'text',
+    conversation: state.conversation,
+    catalog: state.catalog,
+    business: state.business,
+  });
+  bubble(greeting.reply.body, 'assistant');
+  input.focus();
+}
+
+document.querySelectorAll('.switcher button').forEach((button) => {
+  button.addEventListener('click', () => loadBusiness(button.dataset.biz));
+});
+
+sendButton.addEventListener('click', () => {
+  const value = input.value;
+  input.value = '';
+  ask(value);
+});
+
+input.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const value = input.value;
+    input.value = '';
+    ask(value);
+  }
+});
+
+loadBusiness(initialKey).catch((error) => {
+  chat.innerHTML = '';
+  bubble(`ما قدرناش نحمّلو الكاتالوغ: ${error.message}`, 'assistant');
+});
+
+</script>
+</body>
+</html>
