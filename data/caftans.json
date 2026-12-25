@@ -1,0 +1,161 @@
+{
+  "business": {
+    "brand": "دار القفطان",
+    "ownerLabel": "المالك",
+    "hours": "من 10:00 حتى 21:00",
+    "delivery": {
+      "free": false,
+      "etaDays": "2-4",
+      "note": "التوصيل 30 درهم لجميع المدن، ومجاني فوق 800 درهم"
+    },
+    "payment": [
+      "الدفع عند الاستلام"
+    ]
+  },
+  "products": [
+    {
+      "id": "caftan-makhmale",
+      "name": "قفطان مخمل مطرز",
+      "aliases": [
+        "قفطان المخمل",
+        "قفطان مخمل",
+        "المخمل",
+        "قفطان"
+      ],
+      "tags": [
+        "قفطان",
+        "مخمل",
+        "مناسبات"
+      ],
+      "price": 850,
+      "currency": "MAD",
+      "colors": [
+        "أسود",
+        "بوردو",
+        "أخضر"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "note": "صناعة يدوية، الطرز بالعقاد",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "caftan-satin",
+      "name": "قفطان ساتان للعراس",
+      "aliases": [
+        "قفطان الساتان",
+        "ساتان",
+        "قفطان العرس"
+      ],
+      "tags": [
+        "قفطان",
+        "ساتان",
+        "عرس"
+      ],
+      "price": 1200,
+      "currency": "MAD",
+      "colors": [
+        "ذهبي",
+        "وردي"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "note": "ساتان مطرز بالخرز",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "jellaba-summer",
+      "name": "جلابة صيفية",
+      "aliases": [
+        "جلابة",
+        "الجلابة",
+        "جلابة الصيف"
+      ],
+      "tags": [
+        "جلابة",
+        "صيف"
+      ],
+      "price": 450,
+      "currency": "MAD",
+      "colors": [
+        "أبيض",
+        "بيج",
+        "أزرق"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "note": "كتان خفيف",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "taksita",
+      "name": "تكشيطة مطرزة",
+      "aliases": [
+        "تكشيطة",
+        "التكشيطة"
+      ],
+      "tags": [
+        "تكشيطة",
+        "طرز"
+      ],
+      "price": 990,
+      "currency": "MAD",
+      "colors": [
+        "أسود",
+        "بوردو"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "note": "طرز يدوي بالصقلي",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "caftan-casual",
+      "name": "قفطان قصير كاجوال",
+      "aliases": [
+        "قفطان قصير",
+        "كاجوال",
+        "القصير"
+      ],
+      "tags": [
+        "قفطان",
+        "كاجوال"
+      ],
+      "price": 650,
+      "currency": "MAD",
+      "colors": [
+        "كحلي",
+        "أخضر"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "note": "",
+      "description": "",
+      "image": null,
+      "inStock": false
+    }
+  ]
+}

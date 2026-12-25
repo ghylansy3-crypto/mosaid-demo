@@ -1,0 +1,85 @@
+{
+  "business": {
+    "brand": "صغار وبراءة",
+    "ownerLabel": "المالك",
+    "hours": "من 9:00 حتى 20:00",
+    "delivery": {
+      "free": true,
+      "etaDays": "1-3",
+      "note": "التوصيل مجاني داخل المغرب"
+    },
+    "payment": ["الدفع عند الاستلام"]
+  },
+  "products": [
+    {
+      "id": "set-summer-boy",
+      "name": "طقم صيفي ولادي",
+      "aliases": ["طقم صيفي", "الطقم الصيفي", "طقم"],
+      "tags": ["طقم", "صيف", "ولادي"],
+      "price": 129,
+      "currency": "MAD",
+      "colors": ["أزرق", "أبيض"],
+      "sizes": ["2-3 سنين", "4-5 سنين", "6-7 سنين"],
+      "note": "قطن 100%",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "dress-girls",
+      "name": "فستان بنات مطرز",
+      "aliases": ["فستان", "الفستان", "فستان بنات"],
+      "tags": ["فستان", "بنات"],
+      "price": 149,
+      "currency": "MAD",
+      "colors": ["وردي", "أبيض"],
+      "sizes": ["2-3 سنين", "4-5 سنين"],
+      "note": "",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "jeans-kids",
+      "name": "سروال جينز أطفال",
+      "aliases": ["جينز", "السروال", "سروال"],
+      "tags": ["سروال", "جينز"],
+      "price": 99,
+      "currency": "MAD",
+      "colors": ["أزرق"],
+      "sizes": ["4-5 سنين", "6-7 سنين"],
+      "note": "",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "set-winter",
+      "name": "طقم شتوي",
+      "aliases": ["طقم شتوي", "الشتوي"],
+      "tags": ["طقم", "شتاء"],
+      "price": 189,
+      "currency": "MAD",
+      "colors": ["رمادي", "كحلي"],
+      "sizes": ["2-3 سنين", "4-5 سنين"],
+      "note": "صوف مغربي",
+      "description": "",
+      "image": null,
+      "inStock": true
+    },
+    {
+      "id": "pajama-cotton",
+      "name": "بيجامة قطنية",
+      "aliases": ["بيجامة", "البيجامة"],
+      "tags": ["بيجامة"],
+      "price": 79,
+      "currency": "MAD",
+      "colors": ["وردي", "أزرق"],
+      "sizes": ["2-3 سنين", "4-5 سنين", "6-7 سنين"],
+      "note": "",
+      "description": "",
+      "image": null,
+      "inStock": true
+    }
+  ]
+}
