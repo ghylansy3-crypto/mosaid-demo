@@ -1,0 +1,46 @@
+{
+ "business": "Maison Elalaoui",
+ "slug": "maisonelalaoui97",
+ "order_phone": "+212697898466",
+ "delivery_cities": [
+  "كل المدن"
+ ],
+ "delivery_price": null,
+ "free_delivery_over": null,
+ "returns_policy": "ما كاينش إرجاع فالحلويات",
+ "payment_methods": [
+  "كاش عند التسليم"
+ ],
+ "products": [
+  {
+   "name": "كعب الغزال",
+   "aliases": [
+    "كعب الغزال",
+    "حلوة اللوز"
+   ],
+   "price": 120,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": "لوز وعسل",
+   "in_stock": true,
+   "care": null,
+   "type": "sweets"
+  },
+  {
+   "name": "عقدة اللوز",
+   "aliases": [
+    "عقدة اللوز"
+   ],
+   "price": 100,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": "لوز",
+   "in_stock": true,
+   "care": null,
+   "type": "sweets"
+  }
+ ],
+ "price_note": "الأثمنة متال — المول كيعطي الحقيقية"
+}

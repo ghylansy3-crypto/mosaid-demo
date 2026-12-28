@@ -1,0 +1,79 @@
+{
+ "business": "HAYLORA",
+ "slug": "haylora",
+ "order_phone": "+212625161942",
+ "delivery_cities": [
+  "جميع المدن المغربية"
+ ],
+ "delivery_price": 0,
+ "free_delivery_over": null,
+ "returns_policy": null,
+ "payment_methods": [
+  "الدفع عند الاستلام"
+ ],
+ "price_note": "الأثمنة متال — المول كيعطي الحقيقية",
+ "products": [
+  {
+   "name": "كندورة مغربية (جوهرة)",
+   "aliases": [
+    "كندورة",
+    "قندورة",
+    "جوهرة"
+   ],
+   "price": 450,
+   "price_example": false,
+   "sizes": null,
+   "colors": [
+    "18 لون"
+   ],
+   "material": "جوهرة أصلية",
+   "in_stock": true,
+   "care": null
+  },
+  {
+   "name": "القندور جوهرة بروميان",
+   "aliases": [
+    "بروميان",
+    "قندور"
+   ],
+   "price": null,
+   "price_example": false,
+   "sizes": null,
+   "colors": [
+    "18 لون"
+   ],
+   "material": "جوهرة بروميان جودة أولى",
+   "in_stock": true,
+   "care": null
+  }
+ ],
+ "hook": "شوف كيفاش المساعد كيجاوب الزبناء ديالك على واتساب",
+ "bubbles": [
+  {
+   "who": "in",
+   "text": "بشحال الكندورة؟"
+  },
+  {
+   "who": "out",
+   "text": "450 درهم، والتوصيل فابور لجميع المدن المغربية."
+  },
+  {
+   "who": "in",
+   "text": "واش كاينة ألوان؟"
+  },
+  {
+   "who": "out",
+   "text": "واه، 18 لون. عافاك عطيني الاسم والتيليفون والمدينة، وكنوصل الطلبية ليك والدفع عند الاستلام."
+  },
+  {
+   "who": "in",
+   "text": "Bonjour, vous livrez à Agadir ?"
+  },
+  {
+   "who": "out",
+   "text": "Oui, livraison gratuite partout au Maroc, paiement à la livraison."
+  }
+ ],
+ "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
+ "show_price_label": false
+}

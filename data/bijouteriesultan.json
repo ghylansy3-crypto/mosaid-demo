@@ -1,0 +1,62 @@
+{
+ "business": "Bijouterie Sultan",
+ "slug": "bijouteriesultan",
+ "order_phone": "+212602090411",
+ "delivery_cities": [
+  "كل المدن"
+ ],
+ "delivery_price": null,
+ "free_delivery_over": null,
+ "returns_policy": null,
+ "payment_methods": [
+  "كاش عند التسليم"
+ ],
+ "products": [
+  {
+   "name": "Gourmette En Or 18k",
+   "aliases": [
+    "gourmette",
+    "سلسلة ذهب"
+   ],
+   "price": 2500,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "gold"
+  },
+  {
+   "name": "Bracelet Simple En Or 18k",
+   "aliases": [
+    "bracelet",
+    "سوارة"
+   ],
+   "price": 1800,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "gold"
+  },
+  {
+   "name": "Braclet En Or 18k Model Tkhram beldi",
+   "aliases": [
+    "bracelet beldi",
+    "سوارة بلدي"
+   ],
+   "price": 2200,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "gold"
+  }
+ ],
+ "price_note": "الأثمنة متال — المول كيعطي الحقيقية"
+}

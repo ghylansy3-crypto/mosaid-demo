@@ -1,0 +1,73 @@
+{
+ "business": "POEM Bijoux",
+ "slug": "poem.jewelry",
+ "order_phone": "+212663638683",
+ "delivery_cities": [
+  "جميع المدن"
+ ],
+ "delivery_price": null,
+ "free_delivery_over": null,
+ "returns_policy": null,
+ "payment_methods": [
+  "الدفع عند الاستلام"
+ ],
+ "show_price_label": true,
+ "hook": "شوف كيفاش المساعد كيجاوب الزبناء ديالك على واتساب",
+ "bubbles": [
+  {
+   "who": "in",
+   "text": "بشحال هاد المنتوج؟"
+  },
+  {
+   "who": "out",
+   "text": "350 درهم. عافاك عطيني الاسم والتيليفون والمدينة وكنوصل الطلبية."
+  },
+  {
+   "who": "in",
+   "text": "واش التوصيل متوفر؟"
+  },
+  {
+   "who": "out",
+   "text": "واه، التوصيل متوفر لجميع المدن والدفع عند الاستلام."
+  },
+  {
+   "who": "in",
+   "text": "Bonjour, vous livrez à Casablanca ?"
+  },
+  {
+   "who": "out",
+   "text": "Oui, livraison partout au Maroc, paiement à la livraison."
+  }
+ ],
+ "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
+ "products": [
+  {
+   "name": "Des colliers fins en perles naturelles, aux associations originales et",
+   "aliases": [
+    "Des colliers fins en"
+   ],
+   "price": 350,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "jewelry"
+  },
+  {
+   "name": "Une composition de colliers parfaitement pensée pour sublimer tous vos",
+   "aliases": [
+    "Une composition de c"
+   ],
+   "price": 350,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "jewelry"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "business": "Nour Lina Boutique",
+ "slug": "nourlinaboutique_maroc",
+ "order_phone": "+212728309828",
+ "delivery_cities": [
+  "جميع المدن"
+ ],
+ "delivery_price": null,
+ "free_delivery_over": null,
+ "returns_policy": null,
+ "payment_methods": [
+  "الدفع عند الاستلام"
+ ],
+ "show_price_label": true,
+ "hook": "شوف كيفاش المساعد كيجاوب الزبناء ديالك على واتساب",
+ "bubbles": [
+  {
+   "who": "in",
+   "text": "بشحال هاد المنتوج؟"
+  },
+  {
+   "who": "out",
+   "text": "700 درهم. عافاك عطيني الاسم والتيليفون والمدينة وكنوصل الطلبية."
+  },
+  {
+   "who": "in",
+   "text": "واش التوصيل متوفر؟"
+  },
+  {
+   "who": "out",
+   "text": "واه، التوصيل متوفر لجميع المدن والدفع عند الاستلام."
+  },
+  {
+   "who": "in",
+   "text": "Bonjour, vous livrez à Casablanca ?"
+  },
+  {
+   "who": "out",
+   "text": "Oui, livraison partout au Maroc, paiement à la livraison."
+  }
+ ],
+ "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
+ "products": [
+  {
+   "name": "🖤 BLACK ABAYA | PART 2 🖤",
+   "aliases": [
+    "🖤 BLACK ABAYA | PART"
+   ],
+   "price": 700,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "caftan"
+  },
+  {
+   "name": "🖤 BLACK ABAYA | PART 1 🖤",
+   "aliases": [
+    "🖤 BLACK ABAYA | PART"
+   ],
+   "price": 700,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "caftan"
+  },
+  {
+   "name": "OUTFIT 01 🤍 | Abaya Nuage",
+   "aliases": [
+    "OUTFIT 01 🤍 | Abaya "
+   ],
+   "price": 700,
+   "price_example": true,
+   "sizes": null,
+   "colors": null,
+   "material": null,
+   "in_stock": true,
+   "care": null,
+   "type": "caftan"
+  }
+ ]
+}
