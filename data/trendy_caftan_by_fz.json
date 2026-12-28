@@ -42,7 +42,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "✨ Un caftan qui réunit héritage et modernité 🤎",
+   "name": "Un caftan qui réunit héritage et",
    "aliases": [
     "✨ Un caftan qui réun"
    ],
@@ -55,5 +55,6 @@
    "care": null,
    "type": "caftan"
   }
- ]
+ ],
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }

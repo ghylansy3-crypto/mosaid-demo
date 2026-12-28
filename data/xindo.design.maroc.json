@@ -42,7 +42,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Tables de chevet modernes sur mesure.",
+   "name": "Tables de chevet modernes sur",
    "aliases": [
     "Tables de chevet mod"
    ],
@@ -55,5 +55,6 @@
    "care": null,
    "type": "decor"
   }
- ]
+ ],
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }

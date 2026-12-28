@@ -42,7 +42,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Un regard qui garde ses secrets, un bijou qui les raconte à voix basse",
+   "name": "Un regard qui garde ses secrets,",
    "aliases": [
     "Un regard qui garde "
    ],
@@ -56,7 +56,7 @@
    "type": "jewelry"
   },
   {
-   "name": "Ensemble, elles forment un chemin de lumière qui épouse le cou comme u",
+   "name": "Ensemble, elles forment un chemin",
    "aliases": [
     "Ensemble, elles form"
    ],
@@ -69,5 +69,6 @@
    "care": null,
    "type": "jewelry"
   }
- ]
+ ],
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }

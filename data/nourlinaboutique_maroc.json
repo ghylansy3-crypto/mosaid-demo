@@ -42,7 +42,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "🖤 BLACK ABAYA | PART 2 🖤",
+   "name": "BLACK ABAYA PART 2",
    "aliases": [
     "🖤 BLACK ABAYA | PART"
    ],
@@ -56,7 +56,7 @@
    "type": "caftan"
   },
   {
-   "name": "🖤 BLACK ABAYA | PART 1 🖤",
+   "name": "BLACK ABAYA PART 1",
    "aliases": [
     "🖤 BLACK ABAYA | PART"
    ],
@@ -70,7 +70,7 @@
    "type": "caftan"
   },
   {
-   "name": "OUTFIT 01 🤍 | Abaya Nuage",
+   "name": "OUTFIT 01 Abaya Nuage",
    "aliases": [
     "OUTFIT 01 🤍 | Abaya "
    ],
@@ -83,5 +83,6 @@
    "care": null,
    "type": "caftan"
   }
- ]
+ ],
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }

@@ -43,7 +43,7 @@
    "type": "gold"
   },
   {
-   "name": "Braclet En Or 18k Model Tkhram beldi",
+   "name": "Braclet En Or 18k Model Tkhram",
    "aliases": [
     "bracelet beldi",
     "سوارة بلدي"
@@ -58,5 +58,6 @@
    "type": "gold"
   }
  ],
- "price_note": "الأثمنة متال — المول كيعطي الحقيقية"
+ "price_note": "الأثمنة متال — المول كيعطي الحقيقية",
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }

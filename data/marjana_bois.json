@@ -42,7 +42,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "الا عندك  لبلاصة تحت lavabo خاوية او بغيتي شي حجا تغطي لعمود دلافابو  ",
+   "name": "الا عندك لبلاصة تحت lavabo خاوية",
    "aliases": [
     "الا عندك  لبلاصة تحت"
    ],
@@ -56,7 +56,7 @@
    "type": "decor"
   },
   {
-   "name": "🌟Rendez votre maison plus élégante et confortable avec cette pièce en ",
+   "name": "Rendez votre maison plus élégante",
    "aliases": [
     "🌟Rendez votre maison"
    ],
@@ -69,5 +69,6 @@
    "care": null,
    "type": "decor"
   }
- ]
+ ],
+ "demo_notice": "ديمو تجريبي — ماشي الصفحة الرسمية · تصميم م3اون"
 }
