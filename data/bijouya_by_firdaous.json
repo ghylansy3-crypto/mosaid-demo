@@ -1,5 +1,8 @@
 {
- "business": "Bijouya by Firdaous",
+ "business": {
+  "brand": "Bijouya by Firdaous",
+  "domain": "بيجو"
+ },
  "slug": "bijouya_by_firdaous",
  "order_phone": "+212657074374",
  "delivery_cities": [
@@ -42,7 +45,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Un regard qui garde ses secrets,",
+   "name": "Un regard qui garde ses",
    "aliases": [
     "Un regard qui garde "
    ],
@@ -56,7 +59,7 @@
    "type": "jewelry"
   },
   {
-   "name": "Ensemble, elles forment un chemin",
+   "name": "Ensemble, elles forment un",
    "aliases": [
     "Ensemble, elles form"
    ],

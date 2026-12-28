@@ -1,5 +1,8 @@
 {
- "business": "Maison Elalaoui",
+ "business": {
+  "brand": "Maison Elalaoui",
+  "domain": "حلويات مغربية"
+ },
  "slug": "maisonelalaoui97",
  "order_phone": "+212697898466",
  "delivery_cities": [

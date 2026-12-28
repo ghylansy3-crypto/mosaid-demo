@@ -1,5 +1,8 @@
 {
- "business": "POEM Bijoux",
+ "business": {
+  "brand": "POEM Bijoux",
+  "domain": "بيجو"
+ },
  "slug": "poem.jewelry",
  "order_phone": "+212663638683",
  "delivery_cities": [
@@ -42,7 +45,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Des colliers fins en perles",
+   "name": "Des colliers fins en",
    "aliases": [
     "Des colliers fins en"
    ],
@@ -56,7 +59,7 @@
    "type": "jewelry"
   },
   {
-   "name": "Une composition de colliers",
+   "name": "Une composition de",
    "aliases": [
     "Une composition de c"
    ],

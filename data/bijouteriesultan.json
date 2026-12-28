@@ -1,5 +1,8 @@
 {
- "business": "Bijouterie Sultan",
+ "business": {
+  "brand": "Bijouterie Sultan",
+  "domain": "بيجو"
+ },
  "slug": "bijouteriesultan",
  "order_phone": "+212602090411",
  "delivery_cities": [
@@ -43,7 +46,7 @@
    "type": "gold"
   },
   {
-   "name": "Braclet En Or 18k Model Tkhram",
+   "name": "Braclet En Or 18k Model",
    "aliases": [
     "bracelet beldi",
     "سوارة بلدي"

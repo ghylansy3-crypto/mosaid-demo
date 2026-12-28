@@ -1,5 +1,8 @@
 {
- "business": "XINDO DESIGN",
+ "business": {
+  "brand": "XINDO DESIGN",
+  "domain": "ديكور"
+ },
  "slug": "xindo.design.maroc",
  "order_phone": "+212601584981",
  "delivery_cities": [
@@ -42,7 +45,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Tables de chevet modernes sur",
+   "name": "Tables de chevet modernes",
    "aliases": [
     "Tables de chevet mod"
    ],

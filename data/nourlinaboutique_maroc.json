@@ -1,5 +1,8 @@
 {
- "business": "Nour Lina Boutique",
+ "business": {
+  "brand": "Nour Lina Boutique",
+  "domain": "عبايات"
+ },
  "slug": "nourlinaboutique_maroc",
  "order_phone": "+212728309828",
  "delivery_cities": [

@@ -1,5 +1,8 @@
 {
- "business": "Caftan Rim",
+ "business": {
+  "brand": "Caftan Rim",
+  "domain": "قفاطين"
+ },
  "slug": "caftan_rim_fes",
  "order_phone": "+212647386447",
  "delivery_cities": [
@@ -56,7 +59,7 @@
    "type": "caftan"
   },
   {
-   "name": "قفطان مليفه ممتازه بزواق معلم",
+   "name": "قفطان مليفه ممتازه بزواق",
    "aliases": [
     "قفطان مليفه ممتازه 👍"
    ],

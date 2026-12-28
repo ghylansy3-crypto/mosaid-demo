@@ -1,5 +1,8 @@
 {
- "business": "HAYLORA",
+ "business": {
+  "brand": "HAYLORA",
+  "domain": "قفاطين وقنادر"
+ },
  "slug": "haylora",
  "order_phone": "+212625161942",
  "delivery_cities": [

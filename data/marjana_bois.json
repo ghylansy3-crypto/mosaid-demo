@@ -1,5 +1,8 @@
 {
- "business": "Marjana Bois",
+ "business": {
+  "brand": "Marjana Bois",
+  "domain": "ديكور خشب"
+ },
  "slug": "marjana_bois",
  "order_phone": "+212607517689",
  "delivery_cities": [
@@ -42,7 +45,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "الا عندك لبلاصة تحت lavabo خاوية",
+   "name": "الا عندك لبلاصة تحت lavabo",
    "aliases": [
     "الا عندك  لبلاصة تحت"
    ],
@@ -56,7 +59,7 @@
    "type": "decor"
   },
   {
-   "name": "Rendez votre maison plus élégante",
+   "name": "Rendez votre maison plus",
    "aliases": [
     "🌟Rendez votre maison"
    ],

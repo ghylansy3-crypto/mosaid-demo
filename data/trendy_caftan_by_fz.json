@@ -1,5 +1,8 @@
 {
- "business": "Trendy Caftan by Fatima Zahra",
+ "business": {
+  "brand": "Trendy Caftan by Fatima Zahra",
+  "domain": "قفاطين"
+ },
  "slug": "trendy_caftan_by_fz",
  "order_phone": "+212656717355",
  "delivery_cities": [
@@ -42,7 +45,7 @@
  "closing": "م3اون كيجاوب 24 ساعة بأي لغة",
  "products": [
   {
-   "name": "Un caftan qui réunit héritage et",
+   "name": "Un caftan qui réunit",
    "aliases": [
     "✨ Un caftan qui réun"
    ],
